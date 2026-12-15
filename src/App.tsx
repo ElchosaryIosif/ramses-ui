@@ -35,7 +35,15 @@ export const App = () => {
         </Suspense>
       ) : (
         <StoreView
-          page={route.name === 'product' ? { product: route.slug } : route.name === 'policies' ? 'policies' : 'home'}
+          page={
+            route.name === 'product'
+              ? { product: route.slug }
+              : route.name === 'review'
+                ? { review: route.token }
+                : route.name === 'policies'
+                  ? 'policies'
+                  : 'home'
+          }
         />
       )}
       <Toast />

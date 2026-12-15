@@ -97,6 +97,55 @@ export interface Order {
   createdAt: string;
 }
 
+export interface ReviewInvite {
+  firstName: string;
+  /** How the review is signed unless they change it, e.g. "Μαρία Κ.". */
+  suggestedAuthor: string;
+  expiresAt: string;
+  items: { productId: string; name: string; image: string | null; slug: string | null; reviewed: boolean }[];
+}
+
+export interface ReviewInput {
+  productId: string;
+  rating: number;
+  body: string;
+  author: string;
+  /** Honeypot: stays empty for people. */
+  website: string;
+}
+
+export interface PublicReview {
+  id: string;
+  author: string;
+  rating: number;
+  body: string;
+  reply: string;
+  createdAt: string;
+}
+
+export interface ProductReviews {
+  count: number;
+  average: number | null;
+  reviews: PublicReview[];
+}
+
+export type ReviewStatus = 'PENDING' | 'PUBLISHED' | 'REJECTED';
+
+export interface AdminReview {
+  id: string;
+  orderId: string;
+  customerName: string;
+  productId: string;
+  productName: string;
+  author: string;
+  rating: number;
+  body: string;
+  status: ReviewStatus;
+  reply: string;
+  createdAt: string;
+  publishedAt: string | null;
+}
+
 export const api = {
   products: () => call<Catalogue>('GET', '/products'),
   saveProducts: (token: string, baseRev: number, products: Product[]) =>
@@ -113,4 +162,13 @@ export const api = {
   orders: (token: string) => call<Order[]>('GET', '/orders', { token }),
   setOrderStatus: (token: string, id: string, status: OrderStatus) =>
     call<Order>('PATCH', `/orders/${id}`, { token, body: { status } }),
+  reviewInvite: (inviteToken: string) =>
+    call<ReviewInvite>('GET', `/reviews/invite/${encodeURIComponent(inviteToken)}`),
+  submitReview: (inviteToken: string, review: ReviewInput) =>
+    call<void>('POST', `/reviews/invite/${encodeURIComponent(inviteToken)}`, { body: review }),
+  productReviews: (productId: string) =>
+    call<ProductReviews>('GET', `/reviews/product/${encodeURIComponent(productId)}`),
+  reviews: (token: string) => call<AdminReview[]>('GET', '/reviews', { token }),
+  moderateReview: (token: string, id: string, change: { status?: ReviewStatus; reply?: string }) =>
+    call<AdminReview>('PATCH', `/reviews/${id}`, { token, body: change }),
 };

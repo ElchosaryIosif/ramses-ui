@@ -8,8 +8,9 @@ import { SettingsPanel } from './SettingsPanel';
 import { SyncStatus } from './SyncStatus';
 import { InstallHint } from './InstallHint';
 import { OrdersPanel } from './OrdersPanel';
+import { ReviewsPanel } from './ReviewsPanel';
 
-type Tab = 'products' | 'add' | 'orders' | 'settings';
+type Tab = 'products' | 'add' | 'orders' | 'reviews' | 'settings';
 
 interface Props {
   onBack: () => void;
@@ -164,6 +165,15 @@ export const AdminView = ({ onBack }: Props) => {
           <button
             type="button"
             role="tab"
+            aria-selected={tab === 'reviews'}
+            className={`admin-tab${tab === 'reviews' ? ' active' : ''}`}
+            onClick={() => go('reviews')}
+          >
+            ⭐ Κριτικές
+          </button>
+          <button
+            type="button"
+            role="tab"
             aria-selected={tab === 'settings'}
             className={`admin-tab${tab === 'settings' ? ' active' : ''}`}
             onClick={() => go('settings')}
@@ -193,6 +203,7 @@ export const AdminView = ({ onBack }: Props) => {
           />
         )}
         {tab === 'orders' && <OrdersPanel />}
+        {tab === 'reviews' && <ReviewsPanel />}
         {tab === 'settings' && <SettingsPanel />}
       </div>
     </div>

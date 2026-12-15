@@ -11,6 +11,7 @@
  * tracked, so the shop's own visits don't count as customers.
  */
 import type { CartItem, Product } from '../types';
+import { reviewToken } from './router';
 
 declare global {
   interface Window {
@@ -60,6 +61,8 @@ export const getConsent = (): Consent | null => {
 
 const load = () => {
   if (loaded || !analyticsAvailable() || getConsent() !== 'granted') return;
+  // A review invite address holds a private token: that visit is never tracked, so it can't reach Google.
+  if (reviewToken(window.location.pathname)) return;
   loaded = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
