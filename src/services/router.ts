@@ -1,16 +1,26 @@
 /**
  * A small path router. The shop is `/`, a product is `/p/<slug>`, shipping and returns are
- * `/policies`, and the admin panel stays at `/#admin`. Product pages are real addresses so Google can index each product and people can
+ * `/policies`, a customer's review invite is `/review/<token>`, and the admin panel stays at `/#admin`. Product pages are real addresses so Google can index each product and people can
  * share a link to one.
  */
 import { useSyncExternalStore } from 'react';
 import type { Product } from '../types';
 
-export type Route = { name: 'store' } | { name: 'product'; slug: string } | { name: 'policies' } | { name: 'admin' };
+export type Route =
+  | { name: 'store' }
+  | { name: 'product'; slug: string }
+  | { name: 'policies' }
+  | { name: 'review'; token: string }
+  | { name: 'admin' };
+
+/** The private token in a review invite address, or null. */
+export const reviewToken = (path: string): string | null => path.match(/^\/review\/([A-Za-z0-9_-]+)\/?$/)?.[1] ?? null;
 
 const parse = (): Route => {
   if (window.location.hash === '#admin') return { name: 'admin' };
   if (/^\/policies\/?$/.test(window.location.pathname)) return { name: 'policies' };
+  const token = reviewToken(window.location.pathname);
+  if (token) return { name: 'review', token };
   const m = window.location.pathname.match(/^\/p\/([^/]+)\/?$/);
   if (m) {
     try {

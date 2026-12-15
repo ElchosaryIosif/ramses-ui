@@ -11,6 +11,7 @@ import { setPageMeta } from '../../services/pageMeta';
 import { embeddedProduct } from '../../services/embeddedProduct';
 import { FREE_SHIPPING_AT } from '../../services/shipping';
 import { ProductCard } from './ProductCard';
+import { ProductReviews } from './ProductReviews';
 import { useRevealCards } from '../../hooks/useRevealCards';
 
 const describe = (name: string, desc: string, price: number) =>
@@ -130,6 +131,7 @@ export const ProductPage = ({ slug }: { slug: string }) => {
             </a>
           </div>
         </div>
+        <ProductReviews productId={product.id} />
       </section>
       {related.length > 0 && (
         <section className="shop-section related-section" aria-labelledby="related-title">

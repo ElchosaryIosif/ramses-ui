@@ -11,13 +11,14 @@ import { CartDrawer } from './CartDrawer';
 import { OrderModal } from './OrderModal';
 import { ProductPage } from './ProductPage';
 import { PoliciesPage } from './PoliciesPage';
+import { ReviewPage } from './ReviewPage';
 import { HOME_META, setPageMeta } from '../../services/pageMeta';
 import { useProducts } from '../../store/useProducts';
 import type { Category } from '../../types';
 
 interface Props {
-  /** The home page, a product page (`/p/<slug>`) or shipping and returns (`/policies`). */
-  page: 'home' | 'policies' | { product: string };
+  /** The home page, a product page (`/p/<slug>`), shipping and returns (`/policies`) or a review invite. */
+  page: 'home' | 'policies' | { product: string } | { review: string };
 }
 
 export const StoreView = ({ page }: Props) => {
@@ -44,13 +45,15 @@ export const StoreView = ({ page }: Props) => {
           </>
         ) : page === 'policies' ? (
           <PoliciesPage />
+        ) : 'review' in page ? (
+          <ReviewPage token={page.review} />
         ) : (
           <ProductPage slug={page.product} />
         )}
       </main>
       {/* On a product page, related products appear once the catalogue loads; adding the footer
           only then keeps it from being pushed down while someone is looking at it. */}
-      {(page === 'home' || page === 'policies' || hydrated) && <Footer />}
+      {(typeof page === 'string' || 'review' in page || hydrated) && <Footer />}
       <CartDrawer />
       <OrderModal />
     </div>
