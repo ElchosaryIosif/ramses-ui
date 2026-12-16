@@ -18,6 +18,8 @@ const shell =
   ssr.renderHomeMain() +
   '<!--# endblock -->' +
   '<!--# include virtual="/__body$request_uri" stub="home_main" -->' +
+  // Links to every product page (from the API), so crawlers find them in the HTML itself.
+  '<!--# include virtual="/__links" -->' +
   '</div>';
 
 const file = 'dist/index.html';
